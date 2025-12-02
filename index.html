@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedBlue Hanzi Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@400;600;900&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+    <script>
+      // Safety shim for process.env to prevent "process is not defined" crashes in browser environments
+      window.process = window.process || { env: {} };
+    </script>
+    <style>
+      /* --- SIMPLIFIED PRINT STYLES --- */
+      
+      /* Utilities only used during print */
+      .print-only { display: none; }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0; /* Remove browser default margins */
+        }
+        
+        body, html {
+          margin: 0;
+          padding: 0;
+          background-color: white !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        /* Hide the toolbar and UI elements explicitly */
+        .no-print, nav, main {
+          display: none !important;
+        }
+
+        /* 
+           Position the Printable Root to take over the page.
+           Using absolute positioning ensures it overlays any other content 
+           and starts exactly at the top-left corner.
+        */
+        #printable-root {
+          display: block !important;
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          background: white;
+          visibility: visible;
+        }
+
+        /* The A4 Page Container */
+        .page-container {
+          width: 210mm;
+          /* Reduced to 270mm to provide a safe buffer against accidental overflow breaks */
+          height: 270mm; 
+          margin: 0;
+          padding: 0;
+          overflow: hidden;
+          page-break-after: always; /* Force new page after each card sheet */
+          break-after: page;
+          page-break-inside: avoid;
+          break-inside: avoid;
+          background: white;
+          /* Remove screen-only styles */
+          box-shadow: none !important;
+          border: none !important;
+          transform: none !important;
+        }
+
+        /* Remove page break after the very last page to prevent a final blank sheet */
+        .page-container:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+
+      /* Screen Preview Styles (Visual only) */
+      .page-container {
+        /* On screen, we give it a shadow and border to look like paper */
+        background: white;
+        width: 210mm;
+        height: 297mm;
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.2);
+      }
+      
+      /* Handwriting font classes */
+      .font-kai { font-family: 'Ma Shan Zheng', cursive; }
+      .font-kaiti { font-family: "KaiTi", "STKaiti", "BiauKai", "标楷体", "楷体", "AR PL UKai CN", "AR PL ZenKai CNS", "SimKai", serif; }
+      .font-serif-tc { font-family: 'Noto Serif TC', serif; }
+      .font-calligraphy { font-family: 'Zhi Mang Xing', cursive; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+    <!-- UPDATED: Pointing to the root index.tsx (removed /src/) -->
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
